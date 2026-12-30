@@ -3092,3 +3092,18 @@ button.atlas-method {
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }
+
+.atlas-project-focus .atlas-project-page {
+  margin: 26px 0 0;
+}
+
+/* 导航多了两个栏目，窄屏时收紧间距，不让右边的按钮换行 */
+@media (max-width: 1240px) {
+  .main-nav {
+    gap: 17px;
+  }
+}
+
+.header-actions {
+  white-space: nowrap;
+}

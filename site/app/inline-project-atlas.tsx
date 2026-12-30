@@ -198,6 +198,9 @@ export function InlineProjectAtlas() {
                 ) : null}
               </div>
               <ul>{selected.evidence[language].map((item) => <li key={item}>{item}</li>)}</ul>
+              {selected.page ? (
+                <p className="atlas-project-page"><a className="button primary" href={withBasePath(selected.page)}>{language === "en" ? "Read the post" : "读这篇文章"} <span>→</span></a></p>
+              ) : null}
               {selected.video ? (
                 <figure className="atlas-project-video">
                   <video src={withBasePath(selected.video)} poster={selected.poster ? withBasePath(selected.poster) : undefined} muted autoPlay loop playsInline preload="metadata" aria-label={language === "en" ? `${localize(selected.title, language)} demo clip` : `${localize(selected.title, language)} 演示片段`} />

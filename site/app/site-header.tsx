@@ -1,11 +1,12 @@
 "use client";
 
+import { showDrafts } from "./drafts";
 import { useLanguage } from "./language";
 import { withBasePath } from "./paths";
 
 const navigation = {
-  en: { experience: "Experience", education: "Education", projects: "Projects", skills: "Skills", contact: "Contact" },
-  zh: { experience: "经历", education: "教育", projects: "项目", skills: "技术", contact: "联系" },
+  en: { experience: "Experience", education: "Education", projects: "Projects", skills: "Skills", blog: "Blog", megastructures: "Megastructures", contact: "Contact" },
+  zh: { experience: "经历", education: "教育", projects: "项目", skills: "技术", blog: "博客", megastructures: "Megastructures", contact: "联系" },
 } as const;
 
 export function SiteHeader() {
@@ -24,6 +25,8 @@ export function SiteHeader() {
         <a href={withBasePath("/#education")}>{nav.education}</a>
         <a href={withBasePath("/#project-atlas")}>{nav.projects}</a>
         <a href={withBasePath("/#project-atlas")}>{nav.skills}</a>
+        <a href={withBasePath("/blog")}>{nav.blog}</a>
+        {showDrafts ? <a href={withBasePath("/megastructures")}>{nav.megastructures}</a> : null}
         <a href={withBasePath("/#contact")}>{nav.contact}</a>
       </nav>
       <div className="header-actions">

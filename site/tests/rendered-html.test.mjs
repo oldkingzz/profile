@@ -57,3 +57,14 @@ test("renders English supporting pages", async () => {
   assert.match(await projects.text(), /Projects &amp; Technology Stack/);
   assert.match(await megastructures.text(), /<h1[^>]*>Megastructures<\/h1>/);
 });
+
+test("renders the blog and its first post", async () => {
+  const [blog, post] = await Promise.all([render("/blog"), render("/blog/ai-designed-humanoid")]);
+
+  assert.equal(blog.status, 200);
+  assert.equal(post.status, 200);
+  assert.match(await blog.text(), /\/blog\/ai-designed-humanoid/);
+  const html = await post.text();
+  assert.match(html, /<title>What a RUA can not do\? · Vincent Wang<\/title>/);
+  assert.match(html, /Simulation only · no hardware/);
+});

@@ -30,6 +30,8 @@ const pages = [
   ["/profile/journey/", "journey/index.html"],
   ["/profile/projects/", "projects/index.html"],
   ["/profile/megastructures/", "megastructures/index.html"],
+  ["/profile/blog/", "blog/index.html"],
+  ["/profile/blog/ai-designed-humanoid/", "blog/ai-designed-humanoid/index.html"],
 ];
 
 for (const [pathname, filename] of pages) {

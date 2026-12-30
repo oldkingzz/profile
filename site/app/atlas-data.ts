@@ -11,7 +11,8 @@ export type AtlasProjectId =
   | "mdats"
   | "synthoid_robot"
   | "synthoid_vla"
-  | "path_opd";
+  | "path_opd"
+  | "humanoid";
 
 export type AtlasProject = {
   id: AtlasProjectId;
@@ -20,6 +21,7 @@ export type AtlasProject = {
   evidence: Record<Language, string[]>;
   skills: Record<string, Ownership>;
   link?: string;
+  page?: string;
   image?: string;
   video?: string;
   poster?: string;
@@ -435,6 +437,21 @@ export const atlasProjects: AtlasProject[] = [
     },
     tone: "lilac",
   },
+  {
+    id: "humanoid",
+    title: { en: "AI-designed Humanoid", zh: "AI 设计的人形机器人" },
+    summary: {
+      en: "Asked an AI to design a whole humanoid robot, to find the place where it breaks. Simulation only; there is no hardware.",
+      zh: "让 AI 设计一整台人形机器人，想找到它会在哪里坏掉。全是仿真，没有实物。",
+    },
+    evidence: {
+      en: ["Body, joints, circuit boards, and a pretend factory", "Spelling JEPA with scattered blocks: 298 of 300 in simulation", "An ordinary car door: opened 20 out of 20 times in simulation"],
+      zh: ["身体、关节、电路板，还有一座虚拟工厂", "用散开的积木摆 JEPA：仿真里 300 局成 298 局", "普通车门：仿真里 20 次全部打开"],
+    },
+    skills: {},
+    page: "/blog/ai-designed-humanoid",
+    tone: "sage",
+  },
 ];
 
 export const atlasStages: Array<{
@@ -466,6 +483,12 @@ export const atlasStages: Array<{
     title: { en: "Internship · Synthoid.ai", zh: "Synthoid.ai 实习阶段" },
     period: "2026.05 — 2026.08",
     projectIds: ["synthoid_robot", "synthoid_vla", "path_opd"],
+  },
+  {
+    id: "humanoid",
+    title: { en: "Personal project", zh: "个人项目" },
+    period: "2026.12",
+    projectIds: ["humanoid"],
   },
 ];
 
