@@ -2,6 +2,10 @@
   min-height: 400px;
 }
 
+.intro > p:last-child {
+  font-size: 19px;
+}
+
 .sections {
   padding-block: 30px 90px;
 }

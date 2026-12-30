@@ -183,6 +183,10 @@ export default function HumanoidPage() {
       <section className={`page-intro section-shell ${styles.intro}`}>
         <p className="section-kicker">BLOG · 2026.12</p>
         <h1>{t("What a RUA can not do?", "RUA 做不到什么？")}</h1>
+        <p>{t(
+          "I only care about existence here. If it works once in 100 tries, it counts as something a RUA can do.",
+          "这里只关注存在性问题：试 100 次，只要做成 1 次，就算做得到。",
+        )}</p>
       </section>
 
       <div className={`section-shell ${styles.sections}`}>
